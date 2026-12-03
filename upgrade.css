@@ -1,0 +1,57 @@
+/* upgrade.css — index.html 의 기존 스타일 위에 덧입히는 추가 스타일 */
+
+/* 스크롤 진행 바 */
+.prog{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:300;pointer-events:none}
+
+/* 현재 섹션 메뉴 강조 */
+.menu a.on:not(.cta){color:#fff}
+.menu a.on:not(.cta)::after{transform:scaleX(1)}
+
+/* 접근성: 키보드 포커스 / 건너뛰기 링크 */
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.skip{position:fixed;left:16px;top:-60px;z-index:400;background:#fff;color:#000;padding:10px 16px;font-size:12px;letter-spacing:.1em}
+.skip:focus{top:16px}
+
+/* 카드: 클릭 가능 + 키보드 포커스 시에도 스펙 노출 */
+.card{cursor:pointer}
+.card:focus-visible{outline-offset:8px}
+.card:focus .spec,.card:focus-within .spec{transform:none;opacity:1}
+.card:focus .pic img{transform:scale(1.05);filter:none}
+.more{display:inline-block;margin-top:16px;padding-bottom:4px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#bdbdbd;border-bottom:1px solid var(--red);transition:color .5s}
+.card:hover .more{color:#fff}
+
+/* 상세 모달 */
+.dlg{margin:auto;padding:0;width:min(980px,92vw);max-height:90vh;overflow:auto;border:1px solid var(--line);background:#0b0b0b;color:var(--text)}
+.dlg::backdrop{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dlg[open]{animation:dlg .7s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(28px) scale(.98)}}
+.dg{display:grid;grid-template-columns:1fr 1fr}
+.dp{position:relative;min-height:380px;background:#1a1a1a}
+.dp img{position:absolute;inset:0}
+.di{padding:clamp(28px,4vw,52px)}
+.di h3{font-weight:200;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.15;letter-spacing:.08em;margin:18px 0 10px;text-transform:uppercase}
+.di>p{color:var(--mute);font-size:14px}
+.ds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:28px 0;padding:22px 0;border:solid var(--line);border-width:1px 0}
+.ds div{display:flex;flex-direction:column;gap:4px}
+.ds b{font-weight:200;font-size:1.7rem;line-height:1.1;color:var(--red)}
+.ds b small{font-size:.5em;margin-left:3px}
+.ds span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#bdbdbd}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:13px;margin-bottom:34px}
+.dlg dt{color:var(--mute)}
+.dlg dd{color:#ddd}
+.x{position:absolute;right:12px;top:10px;z-index:3;width:44px;height:44px;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;font-weight:200;cursor:pointer;transition:background .5s}
+.x:hover{background:var(--red)}
+body.lock{overflow:hidden}
+
+/* 폼: 날짜 입력, 오류 메시지, 토스트 */
+.field{color-scheme:dark}
+.field.err{border-color:var(--red)}
+.msg{min-height:0;margin:-6px 0 14px;font-size:11px;letter-spacing:.08em;text-align:left;color:#ff7a7a}
+.toast{position:fixed;left:50%;bottom:32px;z-index:500;max-width:min(92vw,520px);padding:16px 26px;background:rgba(12,12,12,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-left:2px solid var(--red);font-size:12px;letter-spacing:.08em;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:760px){
+  .dg{grid-template-columns:1fr}
+  .dp{min-height:0;aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){.dlg[open]{animation:none}}
